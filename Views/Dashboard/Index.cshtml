@@ -1,0 +1,51 @@
+@model dynamic
+
+<h2>Bank Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Customers</h5>
+                <p class="card-text">@Model.TotalCustomers</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Accounts</h5>
+                <p class="card-text">@Model.TotalAccounts</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Balance (BHD)</h5>
+                <p class="card-text">@Model.TotalBalance</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>Latest Transactions</h4>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Type</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Model.LatestTransactions)
+        {
+            <tr>
+                <td>@t.Date</td>
+                <td>@t.Amount</td>
+                <td>@t.Type</td>
+            </tr>
+        }
+    </tbody>
+</table>
